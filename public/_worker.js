@@ -56,7 +56,7 @@ function validate(data) {
   if (typeof data.note !== 'string' || data.note.length > 200) throw new Error('备注最多 200 个字符');
   if (!Number.isInteger(data.sort_order) || Math.abs(data.sort_order) > 99999) throw new Error('排序需为 -99999 到 99999 的整数');
   const quantity = data.quantity === undefined ? 1 : data.quantity;
-  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 200) throw new Error('节点数量需为 1–200 的整数');
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 200) throw new Error('节点地区数量需为 1–200 的整数');
   return { ...data, quantity, name: data.name.trim(), tiers: [...new Set(data.tiers)].sort(), note: data.note.trim() };
 }
 async function list(env) {
@@ -141,7 +141,7 @@ async function handle(req, env) {
   else if (path === ADMIN_PAGE_PATH || path === ADMIN_PAGE_PATH + '/') {
     if (!configured) return new Response('后台配置未完成：请检查 ADMIN_USERNAME、ADMIN_PASSWORD（至少 16 位）。', { status: 503, headers });
     asset = '/admin.html';
-  } else if (['/styles.css', '/app.js', '/countries.js', '/status-model.js', '/vip-config.js', '/favicon.svg'].includes(path)) asset = path;
+  } else if (['/styles.css', '/app.js', '/countries.js', '/status-model.js', '/vip-config.js', '/favicon.svg', '/flags/tw.svg'].includes(path)) asset = path;
   else return new Response('页面不存在', { status: 404, headers });
   const response = await env.ASSETS.fetch(new Request(new URL(asset, req.url), { method: req.method }));
   const result = new Response(response.body, response);
@@ -154,3 +154,4 @@ export default {
     catch (error) { console.error('Request failed:', error.message); return json({ error: '服务暂时不可用，请检查数据库绑定及初始化是否完成' }, 503); }
   }
 };
+

@@ -14,6 +14,16 @@ async function login(env) {
   return response.headers.get('Set-Cookie').split(';')[0];
 }
 const sample = { country: 'JP', name: '日本 · 东京 01', status: 'available', tiers: [1, 3], note: '人工维护', sort_order: 0 };
+test('台湾旗帜通过公开静态路由返回 SVG，不依赖 emoji 字体', async () => {
+  const { env, sqlite } = await fixture();
+  try {
+    const response = await call(env, '/flags/tw.svg');
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('Content-Type'), /image\/svg\+xml/);
+    assert.match(await response.text(), /viewBox="0 0 900 600"/);
+    assert.equal((await call(env, '/flags/unknown.svg')).status, 404);
+  } finally { sqlite.close(); }
+});
 test('公开页面、后台路径和源码访问隔离', async () => {
   const { env } = await fixture();
   for (const path of ['/', '/app.js', '/countries.js', '/styles.css', '/admin', '/admin/']) assert.equal((await call(env, path)).status, 200, path);
@@ -173,3 +183,4 @@ test('节点与数量的保存使用同一事务，数量写入失败时回滚',
   assert.equal(response.status, 503);
   assert.equal(sqlite.prepare('SELECT COUNT(*) AS total FROM nodes').get().total, 0);
 });
+
