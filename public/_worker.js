@@ -1,5 +1,6 @@
 import { codes } from './countries.js';
 import { readCards, validateCards } from './vip-config.js';
+import { renderPage } from './render-page.js';
 const encoder = new TextEncoder();
 const headers = {
   'Cache-Control': 'no-store',
@@ -144,7 +145,14 @@ async function handle(req, env) {
   } else if (['/styles.css', '/app.js', '/countries.js', '/status-model.js', '/vip-config.js', '/favicon.svg', '/flags/tw.svg'].includes(path)) asset = path;
   else return new Response('页面不存在', { status: 404, headers });
   const response = await env.ASSETS.fetch(new Request(new URL(asset, req.url), { method: req.method }));
-  const result = new Response(response.body, response);
+  const result = asset === '/index.html' && req.method === 'GET' && response.ok
+    ? new Response(renderPage(await response.text(), await list(env)), response)
+    : new Response(response.body, response);
+  if (asset === '/index.html') {
+    result.headers.delete('ETag');
+    result.headers.delete('Last-Modified');
+    result.headers.delete('Content-Length');
+  }
   for (const [key, value] of Object.entries(headers)) result.headers.set(key, value);
   return result;
 }
@@ -154,4 +162,5 @@ export default {
     catch (error) { console.error('Request failed:', error.message); return json({ error: '服务暂时不可用，请检查数据库绑定及初始化是否完成' }, 503); }
   }
 };
+
 

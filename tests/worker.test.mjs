@@ -14,6 +14,33 @@ async function login(env) {
   return response.headers.get('Set-Cookie').split(';')[0];
 }
 const sample = { country: 'JP', name: '日本 · 东京 01', status: 'available', tiers: [1, 3], note: '人工维护', sort_order: 0 };
+test('首页首次响应包含最新权益和去重国家，不先返回默认套餐或加载占位', async () => {
+  const { env, sqlite } = await fixture();
+  try {
+    const cookie = await login(env);
+    const cards = structuredClone(DEFAULT_VIP_CARDS);
+    cards[2].devices = '3–20'; cards[2].device_note = '<script>alert(1)</script> & 套餐';
+    await call(env, '/admin/api/settings', 'PUT', { cards }, cookie);
+    await call(env, '/admin/api/nodes', 'POST', { ...sample, quantity: 10 }, cookie);
+    await call(env, '/admin/api/nodes', 'POST', { ...sample, name: '日本备用', quantity: 11 }, cookie);
+    for (const path of ['/', '/index.html']) {
+      const response = await call(env, path);
+      const html = await response.text();
+      assert.equal(response.status, 200);
+      assert.match(html, /data-rendered="true"/);
+      assert.match(html, /3–20 台在线/);
+      assert.equal((html.match(/支持 1 个国家/g) || []).length, 3);
+      assert.doesNotMatch(html, /正在获取|正在加载|3–4 台在线|支持 21/);
+      assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt; &amp; 套餐/);
+      assert.doesNotMatch(html, /<script>alert/);
+      assert.equal(response.headers.get('Cache-Control'), 'no-store');
+      assert.equal(response.headers.get('ETag'), null);
+    }
+    cards[2].devices = '5';
+    await call(env, '/admin/api/settings', 'PUT', { cards }, cookie);
+    assert.match(await (await call(env, '/')).text(), /5 台在线/);
+  } finally { sqlite.close(); }
+});
 test('台湾旗帜通过公开静态路由返回 SVG，不依赖 emoji 字体', async () => {
   const { env, sqlite } = await fixture();
   try {

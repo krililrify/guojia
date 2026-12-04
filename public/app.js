@@ -20,7 +20,7 @@ async function api(path, options = {}) {
 }
 const badges = tiers => { const group = element('div', 'node-bottom'); group.append(element('span', 'badge', `VIP${minimumTierOf({ tiers })} 起`)); return group; };
 if (document.body.dataset.view === 'public') {
-  let nodes = [], cards = DEFAULT_VIP_CARDS, loaded = false, busy = false;
+  let nodes = [], cards = DEFAULT_VIP_CARDS, loaded = document.body.dataset.rendered === 'true', busy = false;
   const linkedTier = new URLSearchParams(location.search).get('vip');
   if (['1', '2', '3'].includes(linkedTier)) $('#vip' + linkedTier).classList.add('linked-tier');
   function renderComparison() {
@@ -63,7 +63,7 @@ if (document.body.dataset.view === 'public') {
     } finally { busy = false; }
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
-  setInterval(() => { if (!document.hidden) refresh(); }, 30000); refresh();
+  setInterval(() => { if (!document.hidden) refresh(); }, 30000); if (!loaded) refresh();
 } else {
   const base = '/admin/api';
   const form = $('#node-form'); let nodes = [], mutating = false, cardsReady = false;
@@ -153,4 +153,5 @@ if (document.body.dataset.view === 'public') {
   $('#logout').addEventListener('click', async () => { try { await api(base + '/logout', { method: 'POST', body: '{}' }); reset(); showLogin(); notice('已退出登录', true); } catch (error) { handleError(error); } });
   try { await api(base + '/session'); await load(); } catch (error) { if (error.status !== 401) notice(error.message); }
 }
+
 
