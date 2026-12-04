@@ -6,7 +6,7 @@ import * as countries from '../public/countries.js';
 import * as model from '../public/status-model.js';
 import { DEFAULT_VIP_CARDS } from '../public/vip-config.js';
 
-test('前台按支持国家去重，节点数量变化不改变国家数量，台湾使用图片', async () => {
+test('前台按支持国家去重，节点数量变化不改变国家数量，台湾使用 emoji', async () => {
   const elements = new Map();
   function element() {
     return { textContent: '', children: [], classList: { add() {}, toggle() {} },
@@ -32,5 +32,5 @@ test('前台按支持国家去重，节点数量变化不改变国家数量，�
   const rows = elements.get('#vip2-regions').children;
   assert.equal(rows.length, 2);
   assert.ok(rows.every(row => row.children[1].textContent === '支持'));
-  assert.equal(rows[1].children[0].children[0].src, '/flags/tw.svg');
+  assert.equal(rows[1].children[0].children[0].textContent, '🇹🇼');
 });

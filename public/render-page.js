@@ -9,7 +9,7 @@ export function renderPage(template, { cards, nodes }) {
   const articles = cards.map(config => {
     const tier = config.tier, countries = coverageOf(groupsForTier(nodes, tier)).regions;
     const rows = countries.map(({ country }) => {
-      const image = country === 'TW' ? `<img class="region-flag flag-image" src="/flags/tw.svg" alt="${escape(countryName(country))}旗帜" width="24" height="16">` : `<span class="region-flag">${flag(country)}</span>`;
+      const image = `<span class="region-flag">${flag(country)}</span>`;
       return `<div class="vip-region"><span class="vip-region-name">${image}${escape(countryName(country))}</span><span class="region-state support-text">支持</span></div>`;
     }).join('');
     const inheritance = tier === 2 ? '且包含 VIP1 全部国家' : tier === 3 ? '且包含 VIP1、VIP2 全部国家' : '';

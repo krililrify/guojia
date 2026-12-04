@@ -4,11 +4,7 @@ import { quantityOf, coverageOf, groupsForTier, minimumTierOf } from './status-m
 const $ = selector => document.querySelector(selector);
 const element = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text !== undefined) node.textContent = text; return node; };
 function flagElement(code, className) {
-  if (code !== 'TW') return element('span', className, flag(code));
-  const image = element('img', className + ' flag-image');
-  image.src = '/flags/tw.svg'; image.alt = `${countryName(code)}旗帜`;
-  image.width = 24; image.height = 16;
-  return image;
+  return element('span', className, flag(code));
 }
 function notice(message = '', success = false) { const node = $('#notice'); node.textContent = message; node.hidden = !message; node.classList.toggle('success', success); }
 function date(value) { return value ? new Date(value).toLocaleString('zh-CN', { hour12: false }) : '尚未更新'; }
