@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import * as countries from '../public/countries.js';
 import * as model from '../public/status-model.js';
-import { DEFAULT_VIP_CARDS } from '../public/vip-config.js';
+const DEFAULT_VIP_CARDS = JSON.parse(await readFile(new URL('../public/config.json', import.meta.url), 'utf8')).cards;
 
 test('前台按支持国家去重，节点数量变化不改变国家数量，台湾使用 emoji', async () => {
   const elements = new Map();
@@ -18,7 +18,10 @@ test('前台按支持国家去重，节点数量变化不改变国家数量，�
     querySelector(selector) { if (!elements.has(selector)) elements.set(selector, element()); return elements.get(selector); },
     createElement: element, createTextNode: text => ({ textContent: text }), addEventListener() {} };
   const source = (await readFile(new URL('../public/app.js', import.meta.url), 'utf8')).replace(/^import .*;\n/gm, '');
-  const context = vm.createContext({ ...countries, ...model, DEFAULT_VIP_CARDS, document,
+  const context = vm.createContext({ ...countries, ...model, DEFAULT_VIP_CARDS, document, window: { parent: null }, validateConfig: x => x,
+    loadConfig: async () => ({ cards: DEFAULT_VIP_CARDS, nodes: [
+      { country: 'JP', quantity: 10, tiers: [1] }, { country: 'JP', quantity: 11, tiers: [1] }, { country: 'TW', quantity: 200, tiers: [2] }
+    ] }),
     location: { search: '' }, URLSearchParams, setInterval() {},
     fetch: async () => ({ ok: true, json: async () => ({ nodes: [
       { country: 'JP', quantity: 10, tiers: [1] },

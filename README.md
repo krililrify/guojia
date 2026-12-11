@@ -1,259 +1,85 @@
-# guojia · VIP 节点与权益（斜角标签版）
+# guojia · 纯静态 VIP 节点与权益
 
-原生 HTML / CSS / JavaScript + Cloudflare Pages Functions Advanced Mode + D1。后台固定 `/admin`。
+原生 HTML / CSS / JavaScript，直接部署 `public/` 到 Cloudflare Pages。无运行依赖、构建依赖、服务端函数、登录、数据库或在线保存接口。
 
-## 本次 UI 调整
+## 部署
 
-- 在线设备数从独立信息区移到卡片右上角的斜角横幅，例如“1 台在线”“3–4 台在线”。
-- 标题、套餐介绍、服务说明与地区区块标题居中，地区名称与数量按两端对齐，方便扫读。
-- 优化柔和配色、卡片边框和留白；保留桌面三列、手机单列自适应。
-- 设备补充说明保留在套餐标题区下方，可在后台清空。
-- 后台配置和数据结构均不变。修改“同时在线设备数”后，前台斜角横幅自动同步。
+在现有 GitHub 连接的 Pages 项目中设置：
 
-覆盖全部文件并重新部署即可，无需 SQL、数据库迁移或新增环境变量。后台仍为 `/admin`，36 项现有测试通过。
-
-## 既有功能
-
-- 加宽三档卡片，减少桌面两侧留白，字号与卡片内部间距同步增大。
-- 桌面为三列，手机（680px 及以下）为单列竖排，保持文本可读，无需横向滑动。
-- VIP2 的“且包含 VIP1 全部节点”、VIP3 的“且包含 VIP1、VIP2 全部节点”紧跟各自的支持节点数量，不再放在页面底部。
-- 继续只展示三档权益卡，不恢复下方总览、搜索、编号列表或运行状态。
-- 增加后台“卡片权益设置”，设备数等文案不再需要修改代码。
-
-## 后台修改设备数与卡片权益
-
-1. 访问 `/admin` 并使用现有账号密码登录。
-2. 展开顶部的 **卡片权益设置**。
-3. 分别修改 VIP1、VIP2、VIP3 的配置。
-4. 点击 **保存三档卡片权益**。前台最多约 30 秒自动更新；刷新浏览器可立即获取。
-
-可配置字段：
-
-| 字段 | 示例 | 说明 |
-| --- | --- | --- |
-| 卡片简介 | 轻量入门 | 卡片标题上方的小字 |
-| 同时在线设备数 | `1`、`5`、`3–4`、`4-8` | 正整数或从小到大的区间，数字上限 999；单位固定为台 |
-| 设备补充说明 | 300GB 套餐支持 4 台 | 可清空，清空后隐藏 |
-| 服务类别 | AI 与流媒体 | 用于“支持 / 不支持”后面的文字 |
-| 具体服务 | Gemini / ChatGPT / Netflix | 可清空 |
-| 支持平台 | Windows / iOS / Android / Mac | 可清空 |
-| 是否支持上述服务 | 支持 / 不支持 | 直接控制前台对应文案 |
-
-保存的是整套三档配置。点击“重新载入已保存配置”会在确认后覆盖当前未保存的草稿。管理节点时不会重置尚未保存的权益草稿。
-
-没有保存过配置的旧站点会显示默认权益：VIP1 为 1 台、VIP2 为 2 台、VIP3 为 3–4 台（默认说明为 300GB 套餐支持 4 台）；VIP1/2 默认不支持 AI 与流媒体，VIP3 默认支持。之后以你在后台保存的配置为准，重新部署不会覆盖数据库中已保存的配置。
-
-国家和节点数量仍由下方线路组管理，不能在卡片文案里手填。VIP1 / VIP2 / VIP3 标题和节点继承规则固定。
-
-## 节点自动向上包含
-
-后台线路组选择最低支持套餐即可：
-
-- VIP1 起：三档都包含。
-- VIP2 起：VIP2、VIP3 包含。
-- 仅 VIP3：只在 VIP3 中显示。
-
-旧多选记录按最低勾选等级理解，同一条记录在每档只计算一次。支持数量不受历史运行状态影响。此项目仅展示权益，不会替你修改订阅平台的实际节点访问权限。
-
-## 已部署站点覆盖升级
-
-1. 将完整 ZIP 中全部文件按原路径覆盖到现有 GitHub 仓库根目录并提交。
-2. 等待现有 Cloudflare Pages 项目部署完成。
-3. 保留 `ADMIN_USERNAME`、`ADMIN_PASSWORD` 两个服务端 Secrets 和现有 D1 绑定 `DB`。后台路径仍为 `/admin`，不要设置 `ADMIN_PATH`。
-4. 登录后台，展开卡片权益设置后修改并保存。
-
-**无需执行 SQL、迁移、重建数据库或重新录入节点，也无需新增环境变量。** 卡片配置复用现有 `metadata` 表中的 `vip_card_settings` 记录，节点数量继续使用原有记录，表结构保持原样。配置和更新时间在同一个事务内保存。
-
-新增 `public/vip-config.js` 是共享的默认权益与校验模块，不包含管理员账号密码。`GET /api/status` 在原有节点响应中增加 `cards` 配置。后台读取、保存配置分别为 `GET /admin/api/settings`、`PUT /admin/api/settings`，受现有登录及请求来源验证保护。
-
-管理备注不在前台界面展示，但现有公开接口仍包含该字段，请勿填写敏感信息。
-
-## 验证
-
-36 项自动测试通过，包括默认配置与旧库兼容、登录和跨站保护、设备数及服务配置保存后公开同步、无效输入拒绝、事务回滚，以及既有节点管理和继承统计。浏览器已验证后台修改设备数和说明后前台读取到新值，并检查手机布局无横向溢出。
-
-测试只使用本地 SQLite，不操作生产数据库。压缩包不包含预览节点、测试时保存的配置或真实账号密码。
-
-以下初始化步骤仅适用于全新部署；已部署站点直接按上面的覆盖升级流程处理。
-
-## 部署方法（Cloudflare Pages + GitHub）
-
-### 1. 上传到 GitHub
-
-把 **本 README 同级的全部项目文件和文件夹** 上传到你的仓库：
-
-https://github.com/krililrify/guojia
-
-仓库根目录应该直接有 `package.json`、`wrangler.toml`、`public/`、`migrations/`，不要再套一层 `guojia/`。需要保留 `.gitignore` 与 `.dev.vars.example`；不要上传真实密码文件 `.dev.vars`。
-
-### 2. 创建 D1 数据库
-
-在 Cloudflare 控制台进入 **存储和数据库 → D1 SQL 数据库 → 创建数据库**，名称建议为 `guojia-status`。
-
-复制它的 **Database ID**，打开仓库中的 `wrangler.toml`，把：
-
-```toml
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
-```
-
-替换成实际 ID。如果数据库名不同，也要修改 `database_name`。保留 `binding = "DB"`，这是代码使用的绑定名称。
-
-### 3. 初始化数据库
-
-在 D1 数据库的 **Console / 控制台** 内粘贴并运行 `migrations/0001_initial.sql` 的全部 SQL。
-
-这一步会创建节点表、登录限流表和更新时间表。首次部署前需要执行一次；SQL 使用 `IF NOT EXISTS`，再次执行不会清空现有节点。
-
-也可以在安装 Node.js 后通过命令行创建并初始化：
-
-```bash
-npm install
-npx wrangler login
-npx wrangler d1 create guojia-status
-# 把返回的数据库 ID 填入 wrangler.toml，然后运行：
-npm run db:remote
-```
-
-**控制台执行 SQL 和命令行迁移二选一即可。**
-
-### 4. 创建 Pages 项目
-
-Cloudflare 控制台 → **Workers 和 Pages → 创建 → Pages → 连接 Git / 导入现有 Git 存储库**。选择 `krililrify/guojia`。
-
-设置：
-
-| 项目 | 值 |
+| 配置 | 值 |
 | --- | --- |
-| 生产分支 | `main`（或你的默认分支） |
-| 框架预设 | None / 无 |
+| 框架预设 | None |
 | 构建命令 | 留空 |
 | 构建输出目录 | `public` |
-| 根目录 | 留空，即仓库根目录 |
+| 根目录 | 仓库根目录 |
 
-项目名称可以使用 `guojia`；如果名称已被占用，选择其他名称即可。不要创建成 Workers 项目。本项目的 `public/_worker.js` 是 **Pages Advanced Mode** 服务端入口。
+提交本次全部文件变更（包括删除旧文件），等待 Pages 部署。旧 `public/_worker.js` 必须随本次提交删除，不能只覆盖新增文件。
 
-`wrangler.toml` 已声明 D1 绑定；Cloudflare 会据此绑定数据库，无需在控制台再创建同名绑定。若调整绑定，确保最终名称为 `DB` 且指向刚创建的数据库。
+项目配置已无任何数据库 / KV / R2 绑定，不需要创建存储资源或配置管理员 Secrets。现有 Pages 控制台中如有手动创建的旧绑定，请在生产和预览环境中解除；旧管理员变量也不再使用。本次没有删除账户里的原数据库，保留其回退备份用途。
 
-### 5. 设置两个管理员 Secrets
+Pages 自动将 `admin.html` 映射为 `/admin`；`_redirects` 将 `/admin/` 统一到 `/admin`。根目录 `404.html` 让已删除的接口路径返回 404，不会回退到前台页面。参见 [Cloudflare 静态路由文档](https://developers.cloudflare.com/pages/configuration/serving-pages/)。
 
-在 Pages 项目 → **设置 → 变量和机密 / Variables and Secrets** 添加生产环境配置，两个变量都选择 Secret / 机密类型：
+## 本地参数编辑器
 
-| 变量名 | 示例 | 说明 |
-| --- | --- | --- |
-| `ADMIN_USERNAME` | 你自行设置的账号 | 必须作为 Secret / 机密保存 |
-| `ADMIN_PASSWORD` | 你自行设置的随机长密码 | **至少 16 个字符，必须作为 Secret / 机密保存** |
+打开 `/admin`。所有修改只存在当前浏览器内存中，刷新前请导出；不上传文件、不保存到线上、不请求 GitHub API。
 
-后台路径永久固定为 `/admin`，不需要路径环境变量。Secret 的配置值不要带引号。项目没有内置生产账号或密码；`.dev.vars.example` 仅是本地开发占位示例，不可作为生产凭据。
+1. 在“卡片权益设置”修改 VIP1 / VIP2 / VIP3 简介、设备数、设备说明、服务支持开关、服务名称和平台。有效输入实时同步到预览。
+2. 在“添加线路组”选择国家 / 地区、名称、节点数量、最低 VIP 等级、历史状态、备注和排序。填写时预览草稿，点击“应用线路组到本地”纳入导出配置。
+3. 列表中的“编辑 / 删除”管理线路组。“国家 / 地区批量管理”可更换 ISO 代码或删除该国家 / 地区所有线路组。原项目把国家和地区统一存于 `country` 字段，没有独立地区表；继续沿用该结构和国旗规则。
+4. “导入 JSON”读取完整配置文件；“完整 JSON”可编辑包括扩展字段在内的全部数据。校验失败保留原配置，不使用默认数据替代。
+5. “恢复默认配置”恢复本次页面载入的项目 JSON（迁移后的真实生产配置）。不会恢复为旧代码中的示例数据。
+6. 点击“导出完整 JSON”下载 `config.json`。线路组草稿、无效权益和未应用 JSON 草稿需要先处理，避免导出遗漏。
+7. 用下载文件直接替换仓库 `public/config.json` 并提交 GitHub；等待 Pages 自动部署。
 
-设置完成后，在部署页面选择 **重新部署 / Retry deployment**，让新变量生效。若你使用预览部署，也需要为预览环境单独配置变量和数据库；建议使用独立预览数据库，避免测试操作修改生产数据。
+预览是内嵌的真实前台 `/?preview=1`，使用同一 HTML、CSS、脚本和计算逻辑。草稿只通过同源消息送入预览。前台保留 `?vip=1/2/3` 高亮，仍每 30 秒检查静态配置更新。
 
-> 除这两个登录 Secrets 外，只需设置 D1 的 `DB` 绑定。不要把账号密码写进 HTML、GitHub 仓库或前端环境变量。
+## 完整配置结构
 
-### 6. 访问并添加节点
+`public/config.json` 同时供前台、编辑器、导入、导出和预览使用。
 
-假设你的实际域名是 `https://你的站点.pages.dev`：
-
-- 前台：`https://你的站点.pages.dev/`
-- 后台：`https://你的站点.pages.dev/admin`（或 `/admin/`）
-
-登录后：
-
-1. 输入或选择国家 / 地区，也可以填写 `JP`、`SG` 等两位代码。
-2. 填写线路组名称与节点数量（1–200）。
-3. 选择最低支持套餐：VIP1 起、VIP2 起或仅 VIP3。
-4. 选填管理备注、排序，保存。
-
-国旗会在前台和后台节点列表中自动显示。数据立即写入 D1，前台在下次自动更新时同步，也可以刷新浏览器立即获取。备注在前台界面不展示，但现有公开接口仍包含该字段，不要填写连接密码等私密信息。
-
-## 在套餐介绍里添加链接
-
-把下面的域名替换为部署后的真实域名：
-
-| 你的套餐 | 使用链接 |
+| 字段 | 说明 |
 | --- | --- |
-| VIP1 20GB | `https://你的域名/?vip=1` |
-| VIP2 50GB | `https://你的域名/?vip=2` |
-| VIP3 20GB / 50GB / 110GB / 300GB | `https://你的域名/?vip=3` |
+| `schema_version` | 当前为 `1` |
+| `nodes` | 线路组完整字段：`id, country, name, status, tiers, note, sort_order, updated_at, quantity` |
+| `cards` | 三档完整权益，包含 `tier, tagline, devices, device_note, service_enabled, service_label, service_names, platforms` |
+| `updated_at` | 配置更新时间 |
+| `metadata` | 原始配置元数据数组，完整保留所有键和值；表单修改时同步相应已知键 |
 
-支持 HTML 的套餐描述可加入：
+`nodes` 和 `cards` 是展示的权威来源；`metadata` 保留迁移记录和扩展配置，不再通过它计算展示内容。顶层、节点、权益、元数据行中的额外字段都会无损保留；校验不裁剪字符串、不重建字段白名单。节点旧记录缺少 `quantity` 时，仍按原规则计为 1。未更改最低等级时，编辑线路组保留旧 `tiers` 多选数组；只有明确更改等级才替换归属。
 
-```html
-<!-- VIP1 套餐 -->
-<a href="https://你的域名/?vip=1" target="_blank" rel="noopener noreferrer">🌍 查看本套餐国家与支持节点</a>
+节点数量仍为 1–200，设备数仍为 1–999 的整数或递增区间。VIP1 起的线路计入三档；VIP2 起计入 VIP2 / VIP3；VIP3 仅计入 VIP3。每组每档只计算一次，历史 `outage` 不减少支持范围。前台继续按国家去重展示支持范围，不额外改为节点数量展示。
 
-<!-- VIP2 套餐 -->
-<a href="https://你的域名/?vip=2" target="_blank" rel="noopener noreferrer">🌍 查看本套餐国家与支持节点</a>
+## 迁移与验证
 
-<!-- 所有 VIP3 套餐 -->
-<a href="https://你的域名/?vip=3" target="_blank" rel="noopener noreferrer">🌍 查看本套餐国家与支持节点</a>
-```
-
-如果你的套餐系统不允许 HTML，请使用其编辑器的“插入链接”功能，粘贴相应 URL。
-
-**节点权益自动向上继承。** 最低等级为 VIP1 的线路计入 VIP1 / VIP2 / VIP3；最低等级为 VIP2 的线路计入 VIP2 / VIP3；最低等级为 VIP3 的线路只计入 VIP3。旧版多选记录按最低勾选等级理解，每条记录在每档中仅计算一次。`?vip=1/2/3` 只突出对应权益卡，不隐藏其他等级。此项目只负责展示，不会修改实际订阅平台中的节点访问权限。
-
-## 本地开发
-
-需要 Node.js 22.13 或更新版本。推荐 Node.js 24 LTS。
+生产快照、实际表结构说明和核对结果见 `docs/MIGRATION.md`、`docs/production-snapshot.json`。15 个线路组、17 条展示元数据和真实三档权益均已迁移；VIP3 设备数保留生产值 `3–20`。没有以旧代码默认配置覆盖生产设置。
 
 ```bash
-npm install
-cp .dev.vars.example .dev.vars
-# 编辑 .dev.vars，设置你自己的账号、至少 16 位密码；后台固定为 /admin。
-# wrangler.toml 也需要填写有效的数据库 ID。
-npm run db:local
-npm run dev
+node scripts/serve.mjs
+# http://127.0.0.1:8788，编辑器 /admin
+node scripts/check.mjs
+node --test tests/*.test.mjs
 ```
 
-Wrangler 通常会输出 `http://localhost:8788`。本地数据库和生产数据库相互独立。`npm run db:local` 初始化本地库，`npm run db:remote` 初始化生产库，不要混淆。
+需要 Node.js 22.13 或以上，无需安装依赖。有 npm 的环境也可以使用 `npm run dev`、`npm run check`、`npm test`。
 
-```bash
-npm test
-```
-
-测试使用 Node.js 内置 SQLite 模拟 D1 接口，覆盖真实 SQL、组数量保存与删除、事务回滚、旧数据兼容、国家聚合、VIP向上继承与去重计数、节点增删改、登录会话、鉴权、来源校验、字段验证及限流；没有第三方测试依赖。这不代替在你实际的 Cloudflare 账户中完成部署验收。
-
-也可以通过 Wrangler 部署：
-
-```bash
-npx wrangler login
-npm run deploy
-```
-
-首次部署会提示选择或创建 Pages 项目。若项目实际名称不是 `guojia`，同步修改 `wrangler.toml` 的 `name`，或者显式使用 `npx wrangler pages deploy public --project-name 你的Pages项目名`。通过控制台设置机密后需要重新部署。不要使用控制台拖拽静态文件的方式代替完整 Git / Wrangler 部署。
-
-## 常见问题
-
-- **后台显示 503 / 配置未完成**：检查 `ADMIN_USERNAME` 和 `ADMIN_PASSWORD` 两个生产 Secrets，密码不少于 16 个字符，然后重新部署。
-- **前台提示数据库未绑定 / 服务不可用**：检查 `wrangler.toml` 数据库 ID、`DB` 绑定，以及是否已经执行初始化 SQL。
-- **后台 404**：后台固定为 `/admin` 或 `/admin/`；`/admin.html` 仍不可直接访问。如果 `/admin` 返回 404，请确认 Pages 已部署此版本，并且构建输出目录为 `public`。
-- **前台无节点**：初始数据库为空；登录后台添加节点，并确认勾选了对应套餐。
-- **emoji 国旗显示为字母**：由操作系统的 emoji 字体决定，部分 Windows 环境可能显示国家代码；国家名称和支持数量仍正常显示。
-- **修改代码后数据是否丢失**：节点存储在 D1，正常重新部署不会清空；不要删除数据库或改变绑定到其他库。
-- **同步时间**：前台自动刷新周期为 30 秒，后台保存或刷新浏览器不需要重新部署。
-- **支持范围说明**：此页只展示国家与支持数量，不展示或检测运行状态。
-- **旧会话仍有效吗**：退出会清除本浏览器 cookie；修改账号或密码会使所有已发出的会话失效。密码轮换后重新部署生效。
+改造前原有 39 项测试通过。改造后保留国家展示和计算测试，将已移除的数据库事务、登录和 API 测试替换为静态配置、迁移完整性、校验、编辑及无损往返测试；不能把这些已删除功能的旧测试表述为仍在运行。
 
 ## 文件结构
 
 ```text
 public/
-  index.html          前台
-  admin.html          后台模板（仅由 /admin 或 /admin/ 访问）
-  app.js              前后台交互
-  styles.css          响应式样式
-  countries.js        国家数据与 emoji 国旗
-  status-model.js     国家聚合与套餐向上继承
-  vip-config.js       三档卡片默认权益与配置校验
-  _worker.js          Pages Functions 服务端、鉴权和数据库读写
-  favicon.svg         图标
-migrations/
-  0001_initial.sql    数据库初始化
-tests/                使用真实 SQLite 的接口测试
-wrangler.toml         Pages 和 D1 配置
-.dev.vars.example     本地登录变量示例
+  index.html, app.js       前台展示
+  admin.html, editor.js    浏览器本地参数编辑器
+  config.json             唯一展示配置文件
+  config-model.js         共享校验、编辑和无损导入导出
+  status-model.js          原有业务计算（未修改）
+  vip-config.js            原有权益字段校验
+  countries.js             原有国家和国旗规则（未修改）
+  styles.css               保留前台视觉，附加编辑器样式
+  _headers, _redirects      Pages 静态头和路由
+  404.html                 不存在的页面 / 接口返回 404
+scripts/                   无依赖本地预览与检查
+ tests/                    静态架构回归测试
+ docs/                     迁移证据（不部署到 public）
+wrangler.toml              仅 Pages 项目及输出目录
 ```
-
-修改页面品牌文字可编辑 `public/index.html` 和 `public/admin.html` 中的“节点服务”。不需要修改后端。
-
-技术依据：[Pages Advanced Mode](https://developers.cloudflare.com/pages/functions/advanced-mode/)、[D1 绑定](https://developers.cloudflare.com/pages/functions/bindings/)、[Pages Wrangler 配置](https://developers.cloudflare.com/pages/functions/wrangler-configuration/)、[Git 集成](https://developers.cloudflare.com/pages/configuration/git-integration/)。

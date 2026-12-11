@@ -1,8 +1,3 @@
-export const DEFAULT_VIP_CARDS = [
-  { tier: 1, tagline: '轻量入门', devices: '1', device_note: '全平台通用', service_enabled: false, service_label: 'AI 与流媒体', service_names: 'Gemini / ChatGPT / Netflix', platforms: 'Windows / iOS / Android / Mac' },
-  { tier: 2, tagline: '多设备连接', devices: '2', device_note: '全平台通用', service_enabled: false, service_label: 'AI 与流媒体', service_names: 'Gemini / ChatGPT / Netflix', platforms: 'Windows / iOS / Android / Mac' },
-  { tier: 3, tagline: 'AI 与流媒体', devices: '3–4', device_note: '300GB 套餐支持 4 台', service_enabled: true, service_label: 'AI 与流媒体', service_names: 'Gemini / ChatGPT / Netflix', platforms: 'Windows / iOS / Android / Mac' }
-];
 export function validateCards(value) {
   if (!Array.isArray(value) || value.length !== 3) throw new Error('必须提交 VIP1、VIP2、VIP3 三档权益');
   return [1, 2, 3].map(tier => {
@@ -20,8 +15,4 @@ export function validateCards(value) {
     result.service_enabled = card.service_enabled;
     return result;
   });
-}
-export function readCards(stored) {
-  if (stored) try { return validateCards(JSON.parse(stored)); } catch { /* 兼容尚未配置或旧版数据 */ }
-  return DEFAULT_VIP_CARDS.map(card => ({ ...card }));
 }
