@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "nodes": [
+    {
+      "id": "dfd542ec-fc72-4aa3-be74-b9447c3819bc",
+      "country": "KR",
+      "name": "韩国线路",
+      "status": "available",
+      "tiers": [
+        3
+      ],
+      "note": "",
+      "sort_order": 0,
+      "updated_at": "2026-12-04T08:46:41.814Z",
+      "quantity": 1
+    },
+    {
+      "id": "d45eeeac-efe6-4059-b4ae-4f5a789acbd3",
+      "country": "SG",
+      "name": "新加坡线路",
+      "status": "available",
+      "tiers": [
+        1
+      ],
+      "note": "",
+      "sort_order": 1,
+      "updated_at": "2026-11-12T02:44:41.398Z",
+      "quantity": 1
+    },
+    {
+      "id": "910a47e1-54e8-4004-bd5d-1afc99e0f6c3",
+      "country": "JP",
+      "name": "日本线路",
+      "status": "available",
+      "tiers": [
+        1
+      ],
+      "note": "",
+      "sort_order": 2,
+      "updated_at": "2026-11-12T02:45:12.870Z",
+      "quantity": 1
+    },
+    {
+      "id": "51fe0cc7-0198-4b35-8f6e-af43b9329c4d",
+      "country": "HK",
+      "name": "香港线路",
+      "status": "available",
+      "tiers": [
+        1
+      ],
+      "note": "",
+      "sort_order": 3,
+      "updated_at": "2026-11-12T02:46:20.072Z",
+      "quantity": 1
+    },
+    {
+      "id": "cb2eb139-3a79-440e-9828-715684147a5d",
+      "country": "US",
+      "name": "美国线路",
+      "status": "available",
+      "tiers": [
+        1
+      ],
+      "note": "",
+      "sort_order": 4,
+      "updated_at": "2026-11-12T02:46:35.039Z",
+      "quantity": 1
+    },
+    {
+      "id": "3e003a35-35a4-4a57-a86f-b11d0e44ae96",
+      "country": "IN",
+      "name": "印度",
+      "status": "available",
+      "tiers": [
+        2
+      ],
+      "note": "",
+      "sort_order": 5,
+      "updated_at": "2026-12-04T08:46:24.454Z",
+      "quantity": 1
+    },
+    {
+      "id": "2825e281-4d43-4abe-91c0-0eccb08b3ba8",
+      "country": "AU",
+      "name": "澳大利亚线路",
+      "status": "available",
+      "tiers": [
+        2
+      ],
+      "note": "",
+      "sort_order": 6,
+      "updated_at": "2026-11-12T02:47:38.933Z",
+      "quantity": 1
+    },
+    {
+      "id": "a371909f-b31f-4826-ba05-a42943d59504",
+      "country": "VN",
+      "name": "越南线路",
+      "status": "available",
+      "tiers": [
+        2
+      ],
+      "note": "",
+      "sort_order": 6,
+      "updated_at": "2026-11-12T02:47:50.542Z",
+      "quantity": 1
+    },
+    {
+      "id": "dfe55d8e-e76f-4673-b40a-4495e188a904",
+      "country": "DE",
+      "name": "德国线路",
+      "status": "available",
+      "tiers": [
+        3
+      ],
+      "note": "",
+      "sort_order": 7,
+      "updated_at": "2026-11-12T02:48:08.237Z",
+      "quantity": 1
+    },
+    {
+      "id": "9d6e50a3-f2e9-4c31-8993-6f79c8c37a43",
+      "country": "MY",
+      "name": "马来西亚线路",
+      "status": "available",
+      "tiers": [
+        3
+      ],
+      "note": "",
+      "sort_order": 8,
+      "updated_at": "2026-11-12T02:48:19.739Z",
+      "quantity": 1
+    },
+    {
+      "id": "eed11de5-6ea9-426e-9a3c-6ccde73c698f",
+      "country": "TH",
+      "name": "泰国线路",
+      "status": "available",
+      "tiers": [
+        3
+      ],
+      "note": "",
+      "sort_order": 9,
+      "updated_at": "2026-11-12T02:48:27.555Z",
+      "quantity": 1
+    },
+    {
+      "id": "ab8ea27b-13c1-4b35-9fad-5081a3a90a43",
+      "country": "FR",
+      "name": "法国线路",
+      "status": "available",
+      "tiers": [
+        3
+      ],
+      "note": "",
+      "sort_order": 10,
+      "updated_at": "2026-11-12T02:48:36.486Z",
+      "quantity": 1
+    },
+    {
+      "id": "1320e887-c7bc-4d10-aa2c-841d8773c145",
+      "country": "TW",
+      "name": "台湾线路",
+      "status": "available",
+      "tiers": [
+        3
+      ],
+      "note": "",
+      "sort_order": 11,
+      "updated_at": "2026-11-12T02:48:51.777Z",
+      "quantity": 1
+    },
+    {
+      "id": "02e1aada-718a-45fb-bb00-d97ee1c8e535",
+      "country": "IL",
+      "name": "以色列线路",
+      "status": "available",
+      "tiers": [
+        3
+      ],
+      "note": "",
+      "sort_order": 12,
+      "updated_at": "2026-11-12T02:49:00.986Z",
+      "quantity": 1
+    },
+    {
+      "id": "e7d0d05d-6bc1-4064-80ed-0adab03ca090",
+      "country": "GB",
+      "name": "英国线路",
+      "status": "available",
+      "tiers": [
+        3
+      ],
+      "note": "",
+      "sort_order": 13,
+      "updated_at": "2026-11-12T02:49:09.179Z",
+      "quantity": 1
+    }
+  ],
+  "cards": [
+    {
+      "tier": 1,
+      "tagline": "轻量入门",
+      "devices": "1",
+      "device_note": "Windows / iOS / Android / Mac 全平台通用",
+      "service_label": "AI 与流媒体",
+      "service_names": "Gemini / ChatGPT / Netflix",
+      "platforms": "Windows / iOS / Android / Mac",
+      "service_enabled": false
+    },
+    {
+      "tier": 2,
+      "tagline": "多设备连接",
+      "devices": "2",
+      "device_note": "Windows / iOS / Android / Mac 全平台通用",
+      "service_label": "AI 与流媒体",
+      "service_names": "Gemini / ChatGPT / Netflix",
+      "platforms": "Windows / iOS / Android / Mac",
+      "service_enabled": false
+    },
+    {
+      "tier": 3,
+      "tagline": "AI 与流媒体",
+      "devices": "3–20",
+      "device_note": "Windows / iOS / Android / Mac 全平台通用",
+      "service_label": "AI 与流媒体",
+      "service_names": "Gemini / ChatGPT / Netflix",
+      "platforms": "Windows / iOS / Android / Mac",
+      "service_enabled": true
+    }
+  ],
+  "updated_at": "2026-12-04T08:46:41.814Z",
+  "metadata": [
+    {
+      "key": "updated_at",
+      "value": "2026-12-04T08:46:41.814Z"
+    },
+    {
+      "key": "node_quantity:d45eeeac-efe6-4059-b4ae-4f5a789acbd3",
+      "value": "1"
+    },
+    {
+      "key": "node_quantity:910a47e1-54e8-4004-bd5d-1afc99e0f6c3",
+      "value": "1"
+    },
+    {
+      "key": "node_quantity:cb2eb139-3a79-440e-9828-715684147a5d",
+      "value": "1"
+    },
+    {
+      "key": "node_quantity:51fe0cc7-0198-4b35-8f6e-af43b9329c4d",
+      "value": "1"
+    },
+    {
+      "key": "node_quantity:3e003a35-35a4-4a57-a86f-b11d0e44ae96",
+      "value": "1"
+    },
+    {
+      "key": "node_quantity:2825e281-4d43-4abe-91c0-0eccb08b3ba8",
+      "value": "1"
+    },
+    {
+      "key": "node_quantity:a371909f-b31f-4826-ba05-a42943d59504",
+      "value": "1"
+    },
+    {
+      "key": "node_quantity:dfe55d8e-e76f-4673-b40a-4495e188a904",
+      "value": "1"
+    },
+    {
+      "key": "node_quantity:9d6e50a3-f2e9-4c31-8993-6f79c8c37a43",
+      "value": "1"
+    },
+    {
+      "key": "node_quantity:eed11de5-6ea9-426e-9a3c-6ccde73c698f",
+      "value": "1"
+    },
+    {
+      "key": "node_quantity:ab8ea27b-13c1-4b35-9fad-5081a3a90a43",
+      "value": "1"
+    },
+    {
+      "key": "node_quantity:1320e887-c7bc-4d10-aa2c-841d8773c145",
+      "value": "1"
+    },
+    {
+      "key": "node_quantity:02e1aada-718a-45fb-bb00-d97ee1c8e535",
+      "value": "1"
+    },
+    {
+      "key": "node_quantity:e7d0d05d-6bc1-4064-80ed-0adab03ca090",
+      "value": "1"
+    },
+    {
+      "key": "vip_card_settings",
+      "value": "[{\"tier\":1,\"tagline\":\"轻量入门\",\"devices\":\"1\",\"device_note\":\"Windows / iOS / Android / Mac 全平台通用\",\"service_label\":\"AI 与流媒体\",\"service_names\":\"Gemini / ChatGPT / Netflix\",\"platforms\":\"Windows / iOS / Android / Mac\",\"service_enabled\":false},{\"tier\":2,\"tagline\":\"多设备连接\",\"devices\":\"2\",\"device_note\":\"Windows / iOS / Android / Mac 全平台通用\",\"service_label\":\"AI 与流媒体\",\"service_names\":\"Gemini / ChatGPT / Netflix\",\"platforms\":\"Windows / iOS / Android / Mac\",\"service_enabled\":false},{\"tier\":3,\"tagline\":\"AI 与流媒体\",\"devices\":\"3–20\",\"device_note\":\"Windows / iOS / Android / Mac 全平台通用\",\"service_label\":\"AI 与流媒体\",\"service_names\":\"Gemini / ChatGPT / Netflix\",\"platforms\":\"Windows / iOS / Android / Mac\",\"service_enabled\":true}]"
+    },
+    {
+      "key": "node_quantity:dfd542ec-fc72-4aa3-be74-b9447c3819bc",
+      "value": "1"
+    }
+  ]
+}

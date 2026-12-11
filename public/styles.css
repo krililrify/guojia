@@ -31,3 +31,9 @@ body[data-view=public]{background:#f7f9f8}body[data-view=public] .benefits-page{
 
 /* 本地旗帜不依赖系统 emoji 字体。 */
 .flag-image{display:inline-block;width:1.5em;height:1em;object-fit:contain;vertical-align:middle;flex-shrink:0;border-radius:1px}
+
+/* 本地编辑器复用前台样式；预览直接载入同一个前台页面。 */
+#json-editor { width:100%; font-family:monospace; }
+#preview { width:100%; min-height:1000px; border:1px solid var(--line, #e4e4eb); border-radius:16px; background:#fafafc; }
+.preview-section { margin-top:32px; }
+#import-file { max-width:240px; }
