@@ -54,7 +54,8 @@ test('失败操作不会修改原配置，旧多选套餐和历史状态完整�
 test('静态目录无服务端入口、数据库绑定、鉴权或在线写入请求', async () => {
   const files=await readdir(new URL('../public',import.meta.url));assert.ok(!files.includes('_worker.js'));
   for(const file of files.filter(file=>/\.(js|html|json)$/.test(file))){const source=await read('public/'+file);assert.doesNotMatch(source,/env\.DB|\.prepare\(|\/admin\/api|\/api\/status|ADMIN_PASSWORD|ADMIN_USERNAME|method:\s*['"](?:POST|PUT|DELETE)/);}
-  assert.doesNotMatch(await read('wrangler.toml'),/d1_databases|kv_namespaces|r2_buckets|binding/);
+  const rootFiles = await readdir(new URL('../',import.meta.url));
+  assert.ok(!rootFiles.some(file => /^wrangler\.(toml|json|jsonc)$/.test(file)));
   const pkg=JSON.parse(await read('package.json'));assert.equal(pkg.dependencies,undefined);assert.equal(pkg.devDependencies,undefined);
 });
 test('前台和预览加载同一页面，预览来源受校验，配置错误不回退默认数据', async () => {

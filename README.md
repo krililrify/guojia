@@ -15,7 +15,7 @@
 
 提交本次全部文件变更（包括删除旧文件），等待 Pages 部署。旧 `public/_worker.js` 必须随本次提交删除，不能只覆盖新增文件。
 
-项目配置已无任何数据库 / KV / R2 绑定，不需要创建存储资源或配置管理员 Secrets。现有 Pages 控制台中如有手动创建的旧绑定，请在生产和预览环境中解除；旧管理员变量也不再使用。本次没有删除账户里的原数据库，保留其回退备份用途。
+项目不再包含 Wrangler 配置文件，Pages 构建设置由控制台维护；无任何数据库 / KV / R2 绑定，不需要创建存储资源或配置管理员 Secrets。现有 Pages 控制台中如有手动创建的旧绑定，请在生产和预览环境中解除；旧管理员变量也不再使用。本次没有删除账户里的原数据库，保留其回退备份用途。
 
 Pages 自动将 `admin.html` 映射为 `/admin`；`_redirects` 将 `/admin/` 统一到 `/admin`。根目录 `404.html` 让已删除的接口路径返回 404，不会回退到前台页面。参见 [Cloudflare 静态路由文档](https://developers.cloudflare.com/pages/configuration/serving-pages/)。
 
@@ -81,5 +81,5 @@ public/
 scripts/                   无依赖本地预览与检查
  tests/                    静态架构回归测试
  docs/                     迁移证据（不部署到 public）
-wrangler.toml              仅 Pages 项目及输出目录
+
 ```
