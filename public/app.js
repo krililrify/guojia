@@ -1,5 +1,5 @@
 import { countryName, flag } from './countries.js';
-import { loadConfig, validateConfig } from './config-model.js';
+import { loadConfig } from './config-model.js';
 import { coverageOf, groupsForTier } from './status-model.js';
 const $ = selector => document.querySelector(selector);
 const element = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text !== undefined) node.textContent = text; return node; };
@@ -9,7 +9,6 @@ function flagElement(code, className) {
 function notice(message = '', success = false) { const node = $('#notice'); node.textContent = message; node.hidden = !message; node.classList.toggle('success', success); }
 if (document.body.dataset.view === 'public') {
   let nodes = [], cards = [], loaded = false, busy = false;
-  const preview = new URLSearchParams(location.search).get('preview') === '1' && window.parent !== window;
   const linkedTier = new URLSearchParams(location.search).get('vip');
   if (['1', '2', '3'].includes(linkedTier)) $('#vip' + linkedTier).classList.add('linked-tier');
   function renderComparison() {
@@ -51,15 +50,6 @@ if (document.body.dataset.view === 'public') {
       }
     } finally { busy = false; }
   }
-  if (preview) {
-    window.addEventListener('message', event => {
-      if (event.origin !== location.origin || event.source !== window.parent || event.data?.type !== 'guojia-preview') return;
-      try { const config = validateConfig(event.data.config); nodes = config.nodes; cards = config.cards; loaded = true; notice(); renderComparison(); $('.vip-comparison').hidden = false; }
-      catch (error) { notice(error.message); }
-    });
-    window.parent.postMessage({ type: 'guojia-preview-ready' }, location.origin);
-  } else {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
   setInterval(() => { if (!document.hidden) refresh(); }, 30000); if (!loaded) refresh();
-  }
 }

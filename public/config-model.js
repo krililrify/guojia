@@ -1,7 +1,6 @@
 import { codes } from './countries.js';
 import { validateCards } from './vip-config.js';
 
-export const clone = value => JSON.parse(JSON.stringify(value));
 const object = value => value && typeof value === 'object' && !Array.isArray(value);
 export function validateNode(node) {
   if (!object(node) || typeof node.id !== 'string' || !/^[a-f0-9-]{36}$/.test(node.id)) throw new Error('线路组 ID 无效');
@@ -15,7 +14,7 @@ export function validateNode(node) {
   if (typeof node.updated_at !== 'string' || !Number.isFinite(Date.parse(node.updated_at))) throw new Error('线路组更新时间无效');
   return node;
 }
-// 校验不重建对象、不裁剪字符串，确保扩展字段和历史多选等级无损往返。
+// 只校验，不重建或修改配置，保留历史记录和扩展字段。
 export function validateConfig(config) {
   if (!object(config) || config.schema_version !== 1 || !Array.isArray(config.nodes)) throw new Error('配置需包含 schema_version: 1 和 nodes 数组');
   validateCards(config.cards);
@@ -33,34 +32,6 @@ export function validateConfig(config) {
     keys.add(row.key);
   }
   return config;
-}
-export const parseConfig = text => validateConfig(JSON.parse(text));
-export const exportConfig = config => JSON.stringify(validateConfig(config), null, 2) + '\n';
-export function sortNodes(nodes) {
-  return nodes.sort((a, b) => a.sort_order - b.sort_order || (a.country < b.country ? -1 : a.country > b.country ? 1 : 0) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0) || a.id.localeCompare(b.id));
-}
-export function setMetadata(config, key, value) {
-  const existing = config.metadata.find(row => row.key === key);
-  if (existing) existing.value = value;
-  else config.metadata.push({ key, value });
-}
-export function changeConfig(config, operation, timestamp = new Date().toISOString()) {
-  const next = clone(config);
-  operation(next);
-  next.updated_at = timestamp;
-  setMetadata(next, 'updated_at', timestamp);
-  sortNodes(next.nodes);
-  return validateConfig(next);
-}
-export function upsertNode(config, node) {
-  validateNode(node);
-  const index = config.nodes.findIndex(item => item.id === node.id);
-  if (index < 0) config.nodes.push(clone(node)); else config.nodes[index] = { ...config.nodes[index], ...clone(node) };
-  setMetadata(config, 'node_quantity:' + node.id, String(node.quantity ?? 1));
-}
-export function deleteNode(config, id) {
-  config.nodes = config.nodes.filter(node => node.id !== id);
-  config.metadata = config.metadata.filter(row => row.key !== 'node_quantity:' + id);
 }
 export async function loadConfig() {
   const response = await fetch('/config.json', { cache: 'no-store' });

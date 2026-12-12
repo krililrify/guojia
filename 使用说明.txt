@@ -1,13 +1,15 @@
-guojia 纯静态版
+guojia · 仅前台静态版
 
-1. 将全部项目文件变更提交 GitHub，包括删除旧 public/_worker.js、migrations 和旧服务端测试。
-2. Cloudflare Pages：框架 None，构建命令留空，输出目录 public。
-3. 不需要数据库或管理员变量；解除现有 Pages 控制台中手动配置的旧存储绑定。
-4. /admin 为本地参数编辑器，无需登录；修改仅在当前浏览器内存中生效。
-5. 编辑后导出 config.json，替换仓库 public/config.json 并提交 GitHub触发自动部署。
-6. 恢复默认配置使用当前项目真实 JSON；不会用示例配置覆盖现有数据。
+后续改配置：
+1. 在 GitHub 编辑 public/config.json。
+2. 修改 cards（设备和服务权益）或 nodes（国家、线路组、数量、VIP 等级）。
+3. 提交到 main，等待 Cloudflare Pages 自动部署。
+4. 刷新网站查看结果。
+
+没有 /admin 后台；不需要账号、密码、环境变量或数据库。
+现有数据完整保留。metadata 为历史迁移数据，日常更新只改 nodes 和 cards 即可。
+完整字段说明及配置编辑链接见 README.md。
 
 本地预览：node scripts/serve.mjs
-校验：node scripts/check.mjs
+配置检查：node scripts/check.mjs
 测试：node --test tests/*.test.mjs
-完整说明见 README.md；迁移核对见 docs/MIGRATION.md。
