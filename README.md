@@ -50,7 +50,7 @@ JSON 的键和文字使用双引号，数字与布尔值不要加引号，最后
 
 Cloudflare Pages 连接 `krililrify/guojia`，生产分支 `main`；框架 None，构建命令留空，构建输出目录 `public`，根目录留空。不需要环境变量、Secrets 或任何存储绑定。
 
-`/admin`、`/admin/` 和旧在线接口均返回不存在的页面。`404.html` 防止未知路径回退为首页。保留 `?vip=1/2/3` 卡片高亮和前台配置刷新逻辑。
+`/admin`、`/admin/`、`/admin.html` 这些旧地址会跳转首页，旧编辑器脚本不再加载；旧在线接口返回不存在的页面。`404.html` 防止未知路径回退为首页。保留 `?vip=1/2/3` 卡片高亮和前台配置刷新逻辑。
 
 ```bash
 node scripts/serve.mjs

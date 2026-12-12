@@ -39,9 +39,13 @@ test('前台通过静态 JSON 加载，返回完整配置；错误输入不回�
 });
 test('部署目录没有后台、服务端、鉴权、预览通信或在线写入接口', async () => {
   const files=await readdir(new URL('../public',import.meta.url));
-  for(const file of ['admin.html','editor.js','_worker.js','_redirects'])assert.ok(!files.includes(file));
+  for(const file of ['admin.html','editor.js','_worker.js'])assert.ok(!files.includes(file));
   for(const file of files.filter(file=>/\.(js|html|json)$/.test(file))){const source=await read('public/'+file);assert.doesNotMatch(source,/env\.DB|\.prepare\(|\/admin\/api|\/api\/status|ADMIN_PASSWORD|ADMIN_USERNAME|guojia-preview|postMessage|method:\s*['"](?:POST|PUT|DELETE)/);}
   assert.doesNotMatch(await read('scripts/serve.mjs'),/admin/);
+  const redirects=await read('public/_redirects');
+  assert.match(redirects,/^\/admin \/ 302$/m);
+  assert.match(redirects,/^\/admin\/ \/ 302$/m);
+  assert.match(redirects,/^\/editor\.js \/404\.html 302$/m);
   assert.match(await read('public/_headers'),/frame-ancestors 'none'/);
   const root=await readdir(new URL('../',import.meta.url));assert.ok(!root.some(file=>/^wrangler\.(toml|json|jsonc)$/.test(file)));
   const pkg=JSON.parse(await read('package.json'));assert.equal(pkg.dependencies,undefined);assert.equal(pkg.devDependencies,undefined);
